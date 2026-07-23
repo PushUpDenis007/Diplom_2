@@ -13,20 +13,20 @@ class TestCreateOrderApi:
         assert response.json().get("success") is True
 
     @allure.title("Создание заказа без авторизацией с ингредиентами")
-    def test_create_order_unauth_user_created_order(self,user_setup): #без авторизации с ингредиентами
+    def test_create_order_unauth_user_created_order(self): #без авторизации с ингредиентами
         payload = {"ingredients": [random.choice(Ingredients.BUNS),random.choice(Ingredients.MAINS),random.choice(Ingredients.SAUCES)]}
         response = api.create_order( payload)
         assert response.json().get("success") is True
 
     @allure.title("Создание заказа без ингредиентов")
-    def test_create_order_non_ingred_not_created_order(self,user_setup): #без ингредиентов
+    def test_create_order_non_ingred_not_created_order(self): #без ингредиентов
         payload = {"ingredients": ""}
         response = api.create_order(payload)
         assert response.json().get("success") is False
         assert response.json().get("message") == "Ingredient ids must be provided"
 
     @allure.title("Создание заказа с неверным хешем ингредиентов")
-    def test_create_order_bad_ingred_not_created_order(self,user_setup): #с неверным хешем ингредиентов
+    def test_create_order_bad_ingred_not_created_order(self): #с неверным хешем ингредиентов
         corrupted_bun = "".join(random.sample(random.choice(Ingredients.BUNS), 24))
         payload = {"ingredients": [corrupted_bun]}
         response = api.create_order(payload)
