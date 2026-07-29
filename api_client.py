@@ -31,14 +31,13 @@ class UserApi:
 
     @staticmethod
     def delete_user(access_token): #Метод для отправки запроса на delete юзера
+        '''Ответ: {"success": true,
+                   "message": "User successfully removed"}'''
         url = f'{Urls.BASE_URL}/api/auth/user'
         headers_dict = {"Authorization": access_token}
         response = requests.delete(url, headers = headers_dict)
         return response    
-    '''{
-    "success": true,
-    "message": "User successfully removed"
-    }'''
+    
 
 
 class OrdersApi:
